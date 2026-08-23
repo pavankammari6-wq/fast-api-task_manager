@@ -6,23 +6,27 @@ from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db
+import models
 import crud
 import schemas
+
+# Ensure tables exist (essential for serverless where lifespan may not fire)
+Base.metadata.create_all(bind=engine)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize SQLite database tables on startup
     Base.metadata.create_all(bind=engine)
     yield
 
 
 app = FastAPI(
     title="FastAPI Task Manager",
-    description="Full CRUD REST API configured for Visual Studio Code",
+    description="Full CRUD REST API configured for Visual Studio Code and Vercel",
     version="1.0.0",
     lifespan=lifespan,
 )
+
 
 # Enable CORS for frontend clients and development
 app.add_middleware(
