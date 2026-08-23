@@ -40,10 +40,12 @@ def client():
     app.dependency_overrides.clear()
 
 
-def test_root_redirect(client):
-    response = client.get("/", follow_redirects=False)
-    assert response.status_code == 307
-    assert response.headers["location"] == "/docs"
+def test_frontend_ui(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "TaskFlow Manager" in response.text
+
 
 
 def test_health_check(client):
