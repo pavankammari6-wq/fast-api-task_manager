@@ -1,0 +1,31 @@
+### Health Check
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+### Get All Tasks
+GET http://127.0.0.1:8000/tasks/
+Accept: application/json
+
+### Create New Task
+POST http://127.0.0.1:8000/tasks/
+Content-Type: application/json
+
+{
+  "title": "Build FastAPI in VS Code",
+  "description": "Configure SQLite and test endpoints via REST client"
+}
+
+### Get Task by ID (Replace 1 with your task ID)
+GET http://127.0.0.1:8000/tasks/1
+Accept: application/json
+
+### Update Task Status
+PATCH http://127.0.0.1:8000/tasks/1
+Content-Type: application/json
+
+{
+  "completed": true
+}
+
+### Delete Task
+DELETE http://127.0.0.1:8000/tasks/1
